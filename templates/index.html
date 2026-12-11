@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee shop OpenTelemetry demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="kicker">Splunk Observability Cloud demo</p>
+      <h1>Coffee shop</h1>
+      <p class="lede">
+        A tiny Python web app. Each click is an HTTP request. OpenTelemetry
+        starts a <strong>trace</strong> for that request, this app adds child
+        <strong>spans</strong> (validate, inventory, payment), and those spans
+        are sent to Splunk Observability Cloud over OTLP.
+      </p>
+    </header>
+
+    <section class="status" aria-live="polite">
+      {% if status.mode == "splunk" %}
+      <p class="pill pill-ok">Sending traces to Splunk O11y</p>
+      <p>Service <code>{{ status.service_name }}</code>
+        · realm <code>{{ status.realm }}</code>
+        · endpoint <code>{{ status.traces_endpoint }}</code></p>
+      {% elif status.token_configured and not status.realm %}
+      <p class="pill pill-warn">Token is set, but realm is missing or invalid</p>
+      <p>Set <code>SPLUNK_REALM</code> in <code>.env</code> (example: <code>eu0</code>) and restart.</p>
+      {% else %}
+      <p class="pill pill-warn">Not sending to Splunk yet</p>
+      <p>Copy <code>.env.example</code> to <code>.env</code>, add your realm and ingest token, then restart.
+        Until then, traces print in the terminal.</p>
+      {% endif %}
+    </section>
+
+    <section class="actions">
+      <h2>Place an order</h2>
+      <p>Each drink creates one successful trace with three child spans.</p>
+      <div class="row">
+        {% for item in menu %}
+        <button type="button" class="btn" data-drink="{{ item.id }}">
+          {{ item.name }}
+          <span class="price">{{ '%.2f' | format(item.price_cents / 100) }} €</span>
+        </button>
+        {% endfor %}
+      </div>
+      <h2>Break it on purpose</h2>
+      <p>This creates an error span. In Splunk APM it shows as a red / failed trace.</p>
+      <button type="button" class="btn btn-danger" id="fail-btn">Simulate payment failure</button>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <h2>Last request</h2>
+      <p id="result-message"></p>
+      <p class="trace-label">Trace ID (paste this into Splunk APM search)</p>
+      <p><code id="trace-id"></code></p>
+    </section>
+
+    <section class="help">
+      <h2>Where to look in Splunk</h2>
+      <ol>
+        <li>Open Splunk Observability Cloud.</li>
+        <li>Go to <strong>APM</strong>.</li>
+        <li>Find the service named <code>{{ status.service_name }}</code>.</li>
+        <li>Open a trace. You should see <code>POST /api/order</code> plus
+          <code>validate-order</code>, <code>check-inventory</code>, and
+          <code>charge-payment</code>.</li>
+      </ol>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
