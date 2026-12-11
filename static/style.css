@@ -1,0 +1,124 @@
+:root {
+  --bg: #f4efe6;
+  --ink: #1c1916;
+  --muted: #5c534a;
+  --card: #fffaf3;
+  --line: #d9cfc2;
+  --accent: #6b3f24;
+  --accent-ink: #fffaf3;
+  --danger: #8a1f1f;
+  --ok: #1f6b3a;
+  --warn: #8a5a12;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.5 var(--sans);
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+h1, h2 {
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+h1 { font-size: 36px; line-height: 1.15; }
+h2 { font-size: 20px; margin-top: 8px; }
+
+.lede { color: var(--muted); margin: 0; }
+
+section {
+  margin-top: 28px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.pill {
+  display: inline-block;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  padding: 4px 10px;
+  margin: 0 0 8px;
+  border: 1px solid var(--line);
+}
+
+.pill-ok { color: var(--ok); border-color: var(--ok); }
+.pill-warn { color: var(--warn); border-color: var(--warn); }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--bg);
+  padding: 1px 5px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.btn:hover { filter: brightness(1.08); }
+.btn:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.btn .price {
+  display: block;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.trace-label {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#trace-id {
+  display: inline-block;
+  word-break: break-all;
+  padding: 6px 8px;
+}
+
+ol { padding-left: 20px; margin: 0; }
+li { margin: 6px 0; }
+
+.status p:last-child,
+.actions p,
+.help p { margin: 0 0 12px; color: var(--muted); }
